@@ -21,7 +21,9 @@ contract HackathonNFT is ERC721URIStorage, Ownable{
 
     event NFTMinted(address indexed to, uint64 counter, string tokenURI);
 
-    constructor() ERC721("Hackathon NFT", "HACK") Ownable(msg.sender){}
+    constructor() ERC721("Hackathon NFT", "HACK") Ownable(msg.sender){
+        counter = new Counter();
+    }
 
     function setClaimCode(string memory code) external onlyOwner {
         claimCodeHash = keccak256(abi.encodePacked(code));
