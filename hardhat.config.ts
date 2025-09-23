@@ -1,10 +1,11 @@
 import type { HardhatUserConfig } from "hardhat/config";
-
-import hardhatToolboxViemPlugin from "@nomicfoundation/hardhat-toolbox-viem";
-import { configVariable } from "hardhat/config";
+import hardhatToolboxMochaEthersPlugin from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
+import hardhatEthersPlugin from "@nomicfoundation/hardhat-ethers";
+import * as dotenv from "dotenv";
+dotenv.config();
 
 const config: HardhatUserConfig = {
-  plugins: [hardhatToolboxViemPlugin],
+  plugins: [hardhatToolboxMochaEthersPlugin, hardhatEthersPlugin],
   solidity: {
     profiles: {
       default: {
@@ -22,6 +23,10 @@ const config: HardhatUserConfig = {
     },
   },
   networks: {
+    test1: {
+      type: "edr-simulated",
+      chainId: 1,
+    },
     hardhatMainnet: {
       type: "edr-simulated",
       chainType: "l1",
@@ -33,8 +38,9 @@ const config: HardhatUserConfig = {
     sepolia: {
       type: "http",
       chainType: "l1",
-      url: configVariable("SEPOLIA_RPC_URL"),
-      accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
+      // url: configVariable(`https://sepolia.infura.io/v3/${process.env.INFURA_API_KEY}`),
+      url: `https://sepolia.infura.io/v3/${process.env.INFURA_API_KEY}`,
+      accounts: process.env.DEPLOYER_PRIVATE_KEY ? [process.env.DEPLOYER_PRIVATE_KEY] : [],
     },
   },
 };
